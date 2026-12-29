@@ -78,8 +78,19 @@ function updateProgress() {
         }
     });
 
+    let pending = total - completed;
+
+    let percentage = total === 0
+        ? 0
+        : Math.round((completed / total) * 100);
+
     document.querySelector("#progress").innerText =
         `progress: ${completed} / ${total}`;
+
+    document.querySelector("#totalTasks").innerText = total;
+    document.querySelector("#completedTasks").innerText = completed;
+    document.querySelector("#pendingTasks").innerText = pending;
+    document.querySelector("#taskProgress").innerText = percentage + "%";
 }
 
 
