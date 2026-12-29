@@ -45,15 +45,19 @@ button.addEventListener("click", function () {
     });
 
     checkbox.addEventListener("change", function () {
-        updateProgress();
 
-        if (checkbox.checked) {
-            li.classList.add("completed");
-        } else {
-            li.classList.remove("completed");
-        }
-    });
+    newTask.completed = checkbox.checked;
 
+    localStorage.setItem("tasks", JSON.stringify(tasks));
+
+    if (checkbox.checked) {
+        li.classList.add("completed");
+    } else {
+        li.classList.remove("completed");
+    }
+
+    updateProgress();
+});
     li.append(checkbox);
     li.append(task);
     li.append(deleteBtn);
