@@ -10,13 +10,31 @@
 
 <body>
 
-    <h1>Student study planner</h1>
-    <input type="text" id="taskInput" placeholder="Enter your study task">
-    <button id="addBtn">Add task</button>
-    <h2>Today's tasks</h2>
-    <ul id="taskList"></ul>
-    <p id="progress">progress: 0 / 0</p>
+    <h1>Student Study Planner</h1>
 
+<div class="dashboard">
+
+    <div class="card">
+        <h3>Total Tasks</h3>
+        <p id="totalTasks">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Completed</h3>
+        <p id="completedTasks">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Pending</h3>
+        <p id="pendingTasks">0</p>
+    </div>
+
+    <div class="card">
+        <h3>Progress</h3>
+        <p id="taskProgress">0%</p>
+    </div>
+
+</div>
     <script src="app.js"></script>
 
 </body>
