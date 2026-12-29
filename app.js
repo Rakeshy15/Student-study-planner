@@ -7,10 +7,10 @@ let taskList = document.querySelector("#taskList");
 
 button.addEventListener("click", function () {
 
-    let task = input.value;
+    let task = input.value.trim();
 
-    if (task == "") {
-        alert("please enter a task");
+    if (task === "") {
+        alert("Please enter a task");
         return;
     }
 
@@ -29,41 +29,43 @@ button.addEventListener("click", function () {
     let checkbox = document.createElement("input");
     checkbox.type = "checkbox";
 
+    let taskText = document.createElement("span");
+    taskText.innerText = task;
+    taskText.className = "task-text";
+
     let deleteBtn = document.createElement("button");
     deleteBtn.innerText = "Delete";
 
+    checkbox.addEventListener("change", function () {
+
+        newTask.completed = checkbox.checked;
+        localStorage.setItem("tasks", JSON.stringify(tasks));
+
+        if (checkbox.checked) {
+            li.classList.add("completed");
+        } else {
+            li.classList.remove("completed");
+        }
+
+        updateProgress();
+    });
+
     deleteBtn.addEventListener("click", function () {
 
-        tasks = tasks.filter(function(task) {
-            return task.id != li.dataset.id;
+        tasks = tasks.filter(function (t) {
+            return t.id != newTask.id;
         });
 
         localStorage.setItem("tasks", JSON.stringify(tasks));
-
         li.remove();
         updateProgress();
     });
 
-    checkbox.addEventListener("change", function () {
-
-    newTask.completed = checkbox.checked;
-
-    localStorage.setItem("tasks", JSON.stringify(tasks));
-
-    if (checkbox.checked) {
-        li.classList.add("completed");
-    } else {
-        li.classList.remove("completed");
-    }
-
-    updateProgress();
-});
     li.append(checkbox);
-    li.append(task);
+    li.append(taskText);
     li.append(deleteBtn);
 
     taskList.append(li);
-
     input.value = "";
 
     updateProgress();
@@ -97,9 +99,9 @@ function updateProgress() {
     document.querySelector("#taskProgress").innerText = percentage + "%";
 }
 
-
 function renderTasks() {
-    tasks.forEach(function(task) {
+
+    tasks.forEach(function (task) {
 
         let li = document.createElement("li");
         li.dataset.id = task.id;
@@ -112,17 +114,30 @@ function renderTasks() {
             li.classList.add("completed");
         }
 
-        checkbox.addEventListener("change", function () {
-            task.completed = checkbox.checked;
-            localStorage.setItem("tasks", JSON.stringify(tasks));
-            updateProgress();
-        });
+        let taskText = document.createElement("span");
+        taskText.innerText = task.text;
+        taskText.className = "task-text";
 
         let deleteBtn = document.createElement("button");
         deleteBtn.innerText = "Delete";
 
+        checkbox.addEventListener("change", function () {
+
+            task.completed = checkbox.checked;
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+
+            if (checkbox.checked) {
+                li.classList.add("completed");
+            } else {
+                li.classList.remove("completed");
+            }
+
+            updateProgress();
+        });
+
         deleteBtn.addEventListener("click", function () {
-            tasks = tasks.filter(function(t) {
+
+            tasks = tasks.filter(function (t) {
                 return t.id != task.id;
             });
 
@@ -132,7 +147,7 @@ function renderTasks() {
         });
 
         li.append(checkbox);
-        li.append(task.text);
+        li.append(taskText);
         li.append(deleteBtn);
 
         taskList.append(li);
